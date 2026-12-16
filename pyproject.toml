@@ -42,7 +42,7 @@ dependencies = [
     "sentence-transformers",
     "timm",
     "torchvision",
-    "transformers<5", # jina-clip-v2 (multimodal search) ships its own model code, which does not work with transformers 5
+    "transformers<6", # jina-clip-v2 (multimodal search) ships its own model code, which does not work with transformers 5
     "webcolors",
     "pip>=26.0.1", # spacy.cli.download installs the spacy model via pip, uv venvs ship without pip
 ]
