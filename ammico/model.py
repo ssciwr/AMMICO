@@ -31,6 +31,10 @@ class MultimodalEmbeddingsModel:
             model_kwargs={"torch_dtype": "auto"},
         )
 
+        # The model's own code accepts images but does not declare it, and
+        # sentence-transformers rejects undeclared input types since 5.4
+        self.model[0].modalities = ["text", "image"]
+
         self.model.eval()
 
         self.embedding_dim = 1024
