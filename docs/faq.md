@@ -61,7 +61,7 @@ From a clone of the repository, the `cpu` extra does the same: ```uv sync --extr
 ### Micromamba
 If you are using micromamba you can prepare environment with just one command: 
 
-```micromamba create --no-channel-priority -c nvidia -c pytorch -c conda-forge -n ammico_env "python=3.10" pytorch torchvision torchaudio pytorch-cuda "tensorflow-gpu<=2.12.3" "numpy<=1.23.4"```  
+```micromamba create --no-channel-priority -c nvidia -c pytorch -c conda-forge -n ammico_env "python=3.11" pytorch torchvision torchaudio pytorch-cuda "tensorflow-gpu<=2.12.3" "numpy<=1.23.4"```  
    
 ### Windows
 
