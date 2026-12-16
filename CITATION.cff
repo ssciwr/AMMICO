@@ -28,7 +28,7 @@ identifiers:
   - type: doi
     value: 10.5117/CCR2025.1.3.DUMI
 repository-code: 'https://github.com/ssciwr/AMMICO'
-url: 'https://ssciwr.github.io/AMMICO/build/html/index.html'
+url: 'https://ammico.io/'
 abstract: >-
   ammico (AI-based Media and Misinformation Content Analysis
   Tool) is a publicly available software package written in
