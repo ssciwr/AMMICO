@@ -3,37 +3,89 @@ site_description: AI-based Media and Misinformation Content Analysis Tool
 site_url: https://ammico.io/
 repo_url: https://github.com/ssciwr/AMMICO
 repo_name: ssciwr/AMMICO
+copyright: >-
+  Developed at the <a href="https://www.ssc.uni-heidelberg.de/">Scientific Software Center</a>,
+  Heidelberg University. Released under the MIT license.
 
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  # the fonts are served from this site, see stylesheets/extra.css
+  font: false
+  icon:
+    repo: fontawesome/brands/github
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.indexes
+    - navigation.instant
+    - navigation.top
+    - navigation.footer
     - search.suggest
     - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
   palette:
-    - scheme: default
-      primary: indigo
-      accent: indigo
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-    - scheme: slate
-      primary: indigo
-      accent: indigo
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Use system setting
 
 extra_css:
   - stylesheets/extra.css
 
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ssciwr/AMMICO
+      name: AMMICO on GitHub
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/ammico/
+      name: AMMICO on PyPI
+
 markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+
+hooks:
+  - mkdocs_hooks.py
 
 plugins:
   - search
@@ -46,23 +98,29 @@ plugins:
 
 nav:
   - Home: index.md
+  - Get started:
+    - Installation: installation.md
+    - First analysis: tutorials/getting_started.md
+    - Google Cloud Vision key: set_up_credentials.md
+    - Jupyter4NFDI: tutorials/jupyter4nfdi.md
   - Tutorials:
-    - Getting started: tutorials/getting_started.md
+    - Text analysis: tutorials/text.md
     - Image summary and VQA: tutorials/image_summary.md
+    - Video summary and VQA: tutorials/video_summary.md
+    - Color analysis: tutorials/colors.md
+    - Multimodal analysis: tutorials/ammico_demo_multimodal_analysis.md
+    - Interactive display: tutorials/display.md
     - Model comparison with OpenRouter: tutorials/model_comparison.md
     - Model comparison with GWDG SAIA: tutorials/saia_model_comparison.md
-    - Video summary and VQA: tutorials/video_summary.md
-    - Text analysis: tutorials/text.md
-    - Multimodal analysis: tutorials/ammico_demo_multimodal_analysis.md
-    - Color analysis: tutorials/colors.md
-    - Interactive display: tutorials/display.md
-  - Modules:
-    - Text analysis: modules/text.md
-    - Image summary and VQA: modules/image_summary.md
-    - Video summary and VQA: modules/video_summary.md
-    - Color analysis: modules/colors.md
-    - Interactive display: modules/display.md
-  - More information:
-    - Set up credentials for Google Cloud API: set_up_credentials.md
+  - Run your own models: run_models.md
+  - Workshop: workshop.md
+  - Reference:
+    - Modules:
+      - Text analysis: modules/text.md
+      - Image summary and VQA: modules/image_summary.md
+      - Video summary and VQA: modules/video_summary.md
+      - Color analysis: modules/colors.md
+      - Interactive display: modules/display.md
+    - API reference: api.md
     - FAQ: faq.md
-  - API Reference: api.md
+    - Contributing: CONTRIBUTING.md

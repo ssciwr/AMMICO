@@ -1,68 +1,103 @@
-# AMMICO - AI-based Media and Misinformation Content Analysis Tool
+---
+title: AMMICO
+description: AMMICO is an open-source Python package that extracts text, content and colors from images and videos for media and misinformation research.
+hide:
+  - navigation
+  - toc
+---
 
-![License: MIT](https://img.shields.io/github/license/ssciwr/AMMICO)
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/ssciwr/AMMICO/ci.yml?branch=main)
-![codecov](https://img.shields.io/codecov/c/github/ssciwr/AMMICO)
-![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ssciwr_ammico&metric=alert_status)
-![Language](https://img.shields.io/github/languages/top/ssciwr/AMMICO)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ssciwr/ammico/blob/main/docs/tutorials/ammico_demo_getting_started.ipynb)
+<div class="hero" markdown>
 
-This package extracts data from images such as social media posts that contain an image part and a text part. The analysis can generate a very large number of features, depending on the user input. See [our paper](https://dx.doi.org/10.31235/osf.io/v8txj) for a more in-depth description.
+# Analyze images and videos at scale
 
-**_This project is currently under development!_**
+AMMICO is an open-source Python package for media and misinformation research. It turns collections of images and videos, such as social media posts, into structured data that you can analyze further.
 
-Use pre-processed image files such as social media posts with comments and process to collect information:
+[Get started](installation.md){ .md-button .md-button--primary }
+[View on GitHub](https://github.com/ssciwr/AMMICO){ .md-button }
 
-1. Text extraction from the images
-    - Language detection
-    - Translation into English or other languages
-2. Content extraction from the images
-    - Textual summary of the image content ("image caption")
-    - Question answering about image content
-3. Content extraction from videos
-    - Textual summary of the video content 
-    - Question answering about video content
-    - Extraction and translation of audio from the video
-4. Color analysis
-    - Analyse hue and percentage of color on image
-5. Multimodal analysis
-    - Find best matches for image content or image similarity  
+</div>
 
+## What you can extract
 
-## Installation
+<div class="grid cards" markdown>
 
-The `AMMICO` package can be installed using pip: 
+-   :material-text-recognition:{ .lg .middle } **Text in images**
+
+    Read text from images, detect its language and translate it.
+
+    [Text analysis](tutorials/text.md)
+
+-   :material-image-search-outline:{ .lg .middle } **Image content**
+
+    Summarize images and get answers to your own questions about them.
+
+    [Image summary and VQA](tutorials/image_summary.md)
+
+-   :material-video-outline:{ .lg .middle } **Video content**
+
+    Summarize videos, ask questions about them and transcribe the audio.
+
+    [Video summary and VQA](tutorials/video_summary.md)
+
+-   :material-palette-outline:{ .lg .middle } **Colors**
+
+    Measure which colors appear in an image and how much of it they cover.
+
+    [Color analysis](tutorials/colors.md)
+
+-   :material-image-multiple-outline:{ .lg .middle } **Similar images**
+
+    Search an image collection with a text description or another image.
+
+    [Multimodal analysis](tutorials/ammico_demo_multimodal_analysis.md)
+
+-   :material-monitor-dashboard:{ .lg .middle } **Interactive exploration**
+
+    Try out settings on single images in the browser before a full analysis.
+
+    [Interactive display](tutorials/display.md)
+
+</div>
+
+## From a folder to a table
+
+```python
+import ammico
+
+# Collect the images
+image_dict = ammico.find_files(path="./my-images", limit=20)
+
+# Summarize them with the vision-language model you have configured
+model = ammico.InferenceModel()
+detector = ammico.ImageSummaryDetector(summary_model=model, subdict=image_dict)
+image_dict = detector.analyse_images_from_dict(analysis_type="summary")
+
+# Save the results
+ammico.get_dataframe(image_dict).to_csv("results.csv")
 ```
-pip install ammico
-```
 
-Or install the development version from GitHub (currently recommended for the new features):
+The [first analysis](tutorials/getting_started.md) tutorial explains each step, including how to configure the model.
 
-```bash
-pip install git+https://github.com/ssciwr/AMMICO.git
-```
-This will install the package and its dependencies locally. 
+## Go further
 
+<div class="grid cards" markdown>
 
-## Usage
+-   :material-server-outline:{ .lg .middle } **Run your own models**
 
-The main demonstration notebook can be found in the `docs/tutorials` folder and also on google colab: 
+    Host the image, video and audio models yourself with a single Docker container.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ssciwr/ammico/blob/main/docs/tutorials/ammico_demo_getting_started.ipynb)
+    [Set up ammico-models](run_models.md)
 
-## Contributing
+-   :material-school-outline:{ .lg .middle } **Take the workshop**
 
-We welcome contributions to the ammico project! If you'd like to help improve the tool, add new features, or report or fix bugs, please follow [these guidelines](CONTRIBUTING.md).
+    Learn to write prompts and evaluate model answers, with slides and notebooks.
 
-## Reporting Issues
+    [Open the workshop](workshop.md)
 
-Please use the [issues tab](https://github.com/ssciwr/AMMICO/issues) to report bugs, request features, or start discussions.
+</div>
 
-## License
+## Cite AMMICO
 
-ammico is licensed under the [MIT license](LICENSE).
+If you use AMMICO in your research, please cite [our paper in Computational Communication Research](https://doi.org/10.5117/CCR2025.1.3.DUMI). The full citation is in the [citation file](CITATION.cff).
 
-## Citing ammico
-
-Ammico has been published in Comp. Comm. Res., please cite the paper as specified in the [Citations](CITATION.cff) file.
-
+AMMICO is developed at the [Scientific Software Center](https://www.ssc.uni-heidelberg.de/) of Heidelberg University and released under the [MIT license](LICENSE). [Contributions](CONTRIBUTING.md) and [issue reports](https://github.com/ssciwr/AMMICO/issues) are welcome.

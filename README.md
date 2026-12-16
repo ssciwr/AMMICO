@@ -48,6 +48,12 @@ Demonstration notebooks can be found in the `docs/tutorials` folder and also on 
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ssciwr/ammico/blob/main/docs/tutorials/ammico_demo_getting_started.ipynb)
 
+### Try it online with Jupyter4NFDI
+
+You can try out `AMMICO` in your browser, without installing anything: [open AMMICO on Jupyter4NFDI](https://hub.nfdi-jupyter.de/share/228uk637ne4). You need an ORCID account to log in.
+
+You can also use it to work through the material of our [workshop on prompting and evaluating multimodal AI models](https://ammico.io/workshop/) at your own pace.
+
 ## Features
 ### Text extraction
 The text is extracted from the images using [google-cloud-vision](https://cloud.google.com/vision). For this, you need an API key. Set up your google account following the instructions on the google Vision AI website or as described [here](https://ammico.io/set_up_credentials/).
