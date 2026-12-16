@@ -1,3 +1,5 @@
+from itertools import pairwise
+
 import pytest
 from PIL import Image
 
@@ -504,7 +506,7 @@ def test_extract_frame_timestamps_long_scene(
     assert timestamps[0] == pytest.approx(0.0)
     assert timestamps[-1] == pytest.approx(300.0)
 
-    gaps = [right - left for left, right in zip(timestamps, timestamps[1:])]
+    gaps = [right - left for left, right in pairwise(timestamps)]
 
     assert all(gap <= 30.0 + 1e-4 for gap in gaps)
 
