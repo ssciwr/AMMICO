@@ -38,11 +38,11 @@ dependencies = [
     "Pillow",
     "scipy",
     "spacy",
-    "torch<2.9",
-    "sentence-transformers<5.2",
+    "torch<2.14",
+    "sentence-transformers<5.7",
     "timm",
     "torchvision",
-    "transformers<4.58",
+    "transformers<5.11",
     "webcolors",
     "pip>=26.0.1", # spacy.cli.download installs the spacy model via pip, uv venvs ship without pip
 ]
@@ -66,14 +66,14 @@ dev = [
 # CPU-only torch (no CUDA libraries, much smaller), e.g. for the docker image or
 # machines without GPU; only takes effect with uv (uv sync / uv pip), see [tool.uv.sources]
 cpu = [
-    "torch<2.9",
+    "torch<2.14",
     "torchvision",
 ]
 
 # CUDA torch from PyPI (the default without extras on linux); only needed to tell
 # uv that cpu and gpu are alternatives, see [tool.uv] conflicts
 gpu = [
-    "torch<2.9",
+    "torch<2.14",
     "torchvision",
 ]
 
