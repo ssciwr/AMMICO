@@ -88,7 +88,7 @@ nb = [
 
 [project.urls]
 homepage = "https://github.com/ssciwr/AMMICO"  # FIXME not shown by pip
-documentation = "https://ssciwr.github.io/AMMICO/build/html/index.html"
+documentation = "https://ammico.io/"
 
 [tool.uv]
 conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
