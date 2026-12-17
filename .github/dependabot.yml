@@ -9,3 +9,10 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "weekly"
+    ignore:
+      # jina-clip-v2 (multimodal search) ships its own model code, which does
+      # not work with transformers 5. Remove this together with the
+      # transformers<5 cap in pyproject.toml once that is fixed upstream.
+      # "versions" also applies to security updates, "update-types" does not.
+      - dependency-name: "transformers"
+        versions: [">=5"]
