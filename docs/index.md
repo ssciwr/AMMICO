@@ -98,6 +98,6 @@ The [first analysis](tutorials/getting_started.md) tutorial explains each step, 
 
 ## Cite AMMICO
 
-If you use AMMICO in your research, please cite [our paper in Computational Communication Research](https://doi.org/10.5117/CCR2025.1.3.DUMI). The full citation is in the [citation file](CITATION.cff).
+If you use AMMICO in your research, please cite [our paper in Computational Communication Research](https://doi.org/10.5117/CCR2025.1.3.DUMI). The full citation is in the [citation file](https://github.com/ssciwr/AMMICO/blob/main/CITATION.cff).
 
-AMMICO is developed at the [Scientific Software Center](https://www.ssc.uni-heidelberg.de/) of Heidelberg University and released under the [MIT license](LICENSE). [Contributions](CONTRIBUTING.md) and [issue reports](https://github.com/ssciwr/AMMICO/issues) are welcome.
+AMMICO is developed at the [Scientific Software Center](https://www.ssc.uni-heidelberg.de/) of Heidelberg University and released under the [MIT license](https://github.com/ssciwr/AMMICO/blob/main/LICENSE). [Contributions](CONTRIBUTING.md) and [issue reports](https://github.com/ssciwr/AMMICO/issues) are welcome.
