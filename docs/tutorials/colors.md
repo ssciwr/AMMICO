@@ -22,8 +22,10 @@ For reading in the files, the ammico function `find_files` is used, with optiona
 
 The color detection is carried out using the following method call:
 ```
+from ammico.colors import ColorDetector
+
 for key in image_dict.keys():
-    image_dict[key] = ammico.ColorDetector(
+    image_dict[key] = ColorDetector(
         image_dict[key],  
     ).analyse_image()
 

@@ -70,11 +70,13 @@ for key in image_dict:
 This will iterate over all images in the dictionary and run the text detector on each one.
 For batching mode, there are also advanced options that are described in the more focused tutorials. You can run all detectors on the `image_dict`, and the order does not matter.
 ```
+from ammico.colors import ColorDetector
+
 for key in image_dict:
     image_dict[key] = ammico.TextDetector(
         image_dict[key],
     ).analyse_image()
-    image_dict[key] = ammico.ColorDetector(
+    image_dict[key] = ColorDetector(
         image_dict[key],
     ).analyse_image()
 ```
