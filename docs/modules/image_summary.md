@@ -17,7 +17,7 @@ A thin OpenAI-compatible client that handles vision-language inference against a
   the chat API.
 - **Inference**: `chat(messages, max_new_tokens, n)` and `chat_batch(...)` (concurrent requests
   via a bounded thread pool, replacing in-GPU batching).
-- **Optional dependency**: the `openai` client is installed with `pip install ammico[api]`.
+- **Optional dependency**: the `openai` client is installed with `pip install "ammico[api]"`.
 
 ### PromptBuilder (`prompt_builder.py`)
 

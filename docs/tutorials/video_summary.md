@@ -4,7 +4,7 @@
 
 [Tutorial notebook](https://github.com/ssciwr/AMMICO/tree/main/docs/tutorials/ammico_demo_video_summary.ipynb)
 
-The `VideoSummaryDetector` can be used to generate video captions (`summary`) as well as visual question answering (`VQA`) for the visual part of a video file. This runs inference against an externally hosted vision-language model (for example the [QWEN 2.5 Vision-Language model family](https://huggingface.co/collections/Qwen/qwen25-vl)) over an **OpenAI-compatible HTTP API** — a self-hosted [vLLM](https://docs.vllm.ai/) server, the OpenAI API, or Google Gemini via its OpenAI-compatibility endpoint. Configure the endpoint via the `AMMICO_API_BASE_URL`, `AMMICO_API_KEY` and `AMMICO_MODEL_ID` environment variables (or pass them to `InferenceModel(...)`), and install the client with `pip install ammico[api]`.
+The `VideoSummaryDetector` can be used to generate video captions (`summary`) as well as visual question answering (`VQA`) for the visual part of a video file. This runs inference against an externally hosted vision-language model (for example the [QWEN 2.5 Vision-Language model family](https://huggingface.co/collections/Qwen/qwen25-vl)) over an **OpenAI-compatible HTTP API** — a self-hosted [vLLM](https://docs.vllm.ai/) server, the OpenAI API, or Google Gemini via its OpenAI-compatibility endpoint. Configure the endpoint via the `AMMICO_API_BASE_URL`, `AMMICO_API_KEY` and `AMMICO_MODEL_ID` environment variables (or pass them to `InferenceModel(...)`), and install the client with `pip install "ammico[api]"`.
 
 ```
 import os

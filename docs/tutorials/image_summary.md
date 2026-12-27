@@ -13,7 +13,7 @@ process; instead you point `ammico` at:
 * the OpenAI API (`https://api.openai.com/v1`), or
 * Google Gemini via its OpenAI-compatibility endpoint (`https://generativelanguage.googleapis.com/v1beta/openai/`).
 
-The `openai` client is an optional dependency — install it with `pip install ammico[api]`.
+The `openai` client is an optional dependency — install it with `pip install "ammico[api]"`.
 
 The endpoint is configured with three settings: the base URL, the API key and the model id.
 They are read from the environment variables `AMMICO_API_BASE_URL`, `AMMICO_API_KEY` and

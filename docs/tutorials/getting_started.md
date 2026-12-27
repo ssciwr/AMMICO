@@ -84,7 +84,7 @@ Note that for the image summary detector, you connect to an externally hosted vi
 model over an OpenAI-compatible HTTP API and create an instance of the detector class. The
 endpoint is configured via the `AMMICO_API_BASE_URL`, `AMMICO_API_KEY` and `AMMICO_MODEL_ID`
 environment variables (a self-hosted vLLM server, the OpenAI API, or Google Gemini via its
-OpenAI-compatibility endpoint). Install the client with `pip install ammico[api]`.
+OpenAI-compatibility endpoint). Install the client with `pip install "ammico[api]"`.
 ```
 import os
 os.environ["AMMICO_API_BASE_URL"] = "http://localhost:8000/v1"
