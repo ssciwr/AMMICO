@@ -1,4 +1,4 @@
-# Tutorial
+# First analysis
 
 This tutorial demonstrates how to use AMMICO to analyze text on images and image content.
 
