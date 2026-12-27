@@ -21,13 +21,12 @@ For reading in the files, the ammico function `find_files` is used, with optiona
 ## Example usage
 
 The color detection is carried out using the following method call:
-```
+```python
 from ammico.colors import ColorDetector
 
 for key in image_dict.keys():
     image_dict[key] = ColorDetector(
-        image_dict[key],  
+        image_dict[key],
     ).analyse_image()
-
 ```
 This returns a dictionary with color names as keys and their percentage presence in the image as values (rounded to 2 decimal places).

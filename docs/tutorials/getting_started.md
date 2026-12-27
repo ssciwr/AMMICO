@@ -61,7 +61,7 @@ analysis_explorer.run_server(port=8055)
 ## Step 3: Run Detectors
 
 You can run various detectors on your images. The results are stored in the `image_dict`. For example, running the text detector will add the text to the dictionary:
-```
+```python
 for key in image_dict:
     image_dict[key] = ammico.TextDetector(
         image_dict[key],
@@ -69,7 +69,7 @@ for key in image_dict:
 ```
 This will iterate over all images in the dictionary and run the text detector on each one.
 For batching mode, there are also advanced options that are described in the more focused tutorials. You can run all detectors on the `image_dict`, and the order does not matter.
-```
+```python
 from ammico.colors import ColorDetector
 
 for key in image_dict:
@@ -85,8 +85,9 @@ model over an OpenAI-compatible HTTP API and create an instance of the detector 
 endpoint is configured via the `AMMICO_API_BASE_URL`, `AMMICO_API_KEY` and `AMMICO_MODEL_ID`
 environment variables (a self-hosted vLLM server, the OpenAI API, or Google Gemini via its
 OpenAI-compatibility endpoint). Install the client with `pip install "ammico[api]"`.
-```
+```python
 import os
+
 os.environ["AMMICO_API_BASE_URL"] = "http://localhost:8000/v1"
 os.environ["AMMICO_API_KEY"] = "your-api-key"
 os.environ["AMMICO_MODEL_ID"] = "Qwen/Qwen2.5-VL-7B-Instruct"
@@ -96,12 +97,11 @@ model = ammico.InferenceModel()
 
 # Initialize the detector
 image_summary_detector = ammico.ImageSummaryDetector(
-    subdict=image_dict, 
-    summary_model=model
+    subdict=image_dict, summary_model=model
 )
 ```
 Now you can run the inference task:
-```
+```python
 summary = image_summary_detector.analyse_images_from_dict(
     analysis_type="summary", is_concise_summary=True
 )

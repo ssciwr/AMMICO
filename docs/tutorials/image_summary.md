@@ -18,8 +18,9 @@ The `openai` client is an optional dependency — install it with `pip install "
 The endpoint is configured with three settings: the base URL, the API key and the model id.
 They are read from the environment variables `AMMICO_API_BASE_URL`, `AMMICO_API_KEY` and
 `AMMICO_MODEL_ID`, or passed directly to `InferenceModel(...)`:
-```
+```python
 import os
+
 os.environ["AMMICO_API_BASE_URL"] = "http://localhost:8000/v1"
 os.environ["AMMICO_API_KEY"] = "your-api-key"  # for vLLM, the value of `--api-key`
 os.environ["AMMICO_MODEL_ID"] = "Qwen/Qwen2.5-VL-7B-Instruct"
@@ -27,7 +28,7 @@ os.environ["AMMICO_MODEL_ID"] = "Qwen/Qwen2.5-VL-7B-Instruct"
 model = ammico.InferenceModel()
 ```
 Equivalently, pass the configuration explicitly:
-```
+```python
 model = ammico.InferenceModel(
     base_url="http://localhost:8000/v1",
     api_key="your-api-key",
@@ -35,7 +36,7 @@ model = ammico.InferenceModel(
 )
 ```
 To instantiate the detector class it is required to provide an `InferenceModel` and a dictionary
-```
+```python
 image_summary_vqa = ammico.ImageSummaryDetector(summary_model=model, subdict=image_dict)
 ```
 To perform image analysis, use the `analyse_images_from_dict()` method.
@@ -67,7 +68,7 @@ For reading in the files, the ammico function `find_files` is used, with optiona
 ## Example usage
 
 To generate a concise image summary only:
-```
+```python
 summary = image_summary_vqa.analyse_images_from_dict(
     analysis_type="summary", is_concise_summary=True
 )
@@ -75,7 +76,7 @@ summary = image_summary_vqa.analyse_images_from_dict(
 To generate detailed summaries and answer multiple questions:
 
 First, define a list of questions:
-```
+```python
 list_of_questions = [
     "How many persons on the picture?",
     "Are there any politicians in the picture?",
@@ -83,7 +84,7 @@ list_of_questions = [
 ]
 ```
 Then call the function:
-```
+```python
 summary_and_answers = ammico.analyse_images_from_dict(
     analysis_type="summary_and_questions",
     list_of_questions=list_of_questions,

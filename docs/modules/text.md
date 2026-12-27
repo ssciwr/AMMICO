@@ -2,7 +2,7 @@
 
 The text is extracted from the images using [google-cloud-vision](https://cloud.google.com/vision). For this, you need an API key. Set up your google account following the instructions on the google Vision AI website or as described [here](../set_up_credentials.md).
 You then need to export the location of the API key as an environment variable:
-```
+```bash
 export GOOGLE_APPLICATION_CREDENTIALS="location of your .json"
 ```
 The extracted text is then stored under the `text` key (column when exporting a csv).
@@ -35,13 +35,13 @@ detector = ammico.TextDetector(
 results = detector.analyse_image()
 ```
 It is also possible to read in a csv file for translation and processing:
-```
+```python
 detector = ammico.TextDetector(
     csv_path="./text_input.csv",
     column_key="Text column",
     csv_encoding="utf-8",
-    skip_extraction=True,  
-    accept_privacy="PRIVACY_AMMICO"
+    skip_extraction=True,
+    accept_privacy="PRIVACY_AMMICO",
 )
 results = detector.analyse_image()
 ```

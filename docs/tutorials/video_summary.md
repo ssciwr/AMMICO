@@ -6,8 +6,9 @@
 
 The `VideoSummaryDetector` can be used to generate video captions (`summary`) as well as visual question answering (`VQA`) for the visual part of a video file. This runs inference against an externally hosted vision-language model (for example the [QWEN 2.5 Vision-Language model family](https://huggingface.co/collections/Qwen/qwen25-vl)) over an **OpenAI-compatible HTTP API** — a self-hosted [vLLM](https://docs.vllm.ai/) server, the OpenAI API, or Google Gemini via its OpenAI-compatibility endpoint. Configure the endpoint via the `AMMICO_API_BASE_URL`, `AMMICO_API_KEY` and `AMMICO_MODEL_ID` environment variables (or pass them to `InferenceModel(...)`), and install the client with `pip install "ammico[api]"`.
 
-```
+```python
 import os
+
 os.environ["AMMICO_API_BASE_URL"] = "http://localhost:8000/v1"
 os.environ["AMMICO_API_KEY"] = "your-api-key"
 os.environ["AMMICO_MODEL_ID"] = "Qwen/Qwen2.5-VL-7B-Instruct"
@@ -15,7 +16,7 @@ os.environ["AMMICO_MODEL_ID"] = "Qwen/Qwen2.5-VL-7B-Instruct"
 model = ammico.InferenceModel()
 ```
 To analyze the audio content from the video, `ammico` transcribes it with an externally hosted Whisper model reached over an OpenAI-compatible `/v1/audio/transcriptions` endpoint (a self-hosted Whisper server such as [Speaches](https://github.com/speaches-ai/speaches), or the OpenAI API). The `AudioTranscriptionModel` is responsible for this and is configured independently via `AMMICO_AUDIO_BASE_URL`, `AMMICO_AUDIO_API_KEY` and `AMMICO_AUDIO_MODEL_ID` (these fall back to the `AMMICO_API_*` values if not set). You can optionally pin the language, otherwise it is auto-detected.
-```
+```python
 os.environ["AMMICO_AUDIO_BASE_URL"] = "http://localhost:9000/v1"
 os.environ["AMMICO_AUDIO_API_KEY"] = "your-api-key"
 os.environ["AMMICO_AUDIO_MODEL_ID"] = "Systran/faster-whisper-large-v3"
@@ -36,7 +37,7 @@ The ammico package reads in one or several input video files given in a folder f
 | `random_seed` | `str` | the random seed for shuffling the videos; applies when only a few videos are read and the selection should be preserved (defaults to `None`) |
 
 The `find_videos` function returns a nested dictionary that contains the file ids and the paths to the files and is empty otherwise. 
-```
+```python
 video_dict = ammico.find_videos(
     path=str("/insert/your/path/here/"),  # path to the folder with videos
     limit=-1,  # -1 means no limit on the number of files, by default it is set to 20
@@ -46,7 +47,7 @@ video_dict = ammico.find_videos(
 ## Example usage
 
 To instantiate the class it is required to provide an `InferenceModel` and `video_dict`. Optionally you may provide an `AudioTranscriptionModel` for more precise results.
-```
+```python
 vid_summary_vqa = ammico.VideoSummaryDetector(
     summary_model=model, audio_model=audio_model, subdict=video_dict
 )
@@ -59,25 +60,25 @@ This function provides flexible options for generating summaries and performing 
 
 To generate a concise video summary only:
 
-```
+```python
 summary_dict = vid_summary_vqa.analyse_videos_from_dict(analysis_type="summary")
 ```
 To generate detailed summaries and answer multiple questions:
 
 First, define a list of questions:
-```
+```python
 questions = ["What did people in the frame say?"]
 ```
 
 Then call the function:
-```
+```python
 vqa_results = vid_summary_vqa.analyse_videos_from_dict(
     analysis_type="questions",
     list_of_questions=questions,
 )
 ```
 or, in case of both summary and VQA:
-```
+```python
 vqa_results = vid_summary_vqa.analyse_videos_from_dict(
     analysis_type="summary_and_questions",
     list_of_questions=questions,

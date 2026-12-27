@@ -5,7 +5,7 @@
 Text on the images can be extracted using the `TextDetector` class (`text` module). The text is initally extracted using the Google Cloud Vision API and then translated into English with googletrans. The translated text is cleaned of whitespace, linebreaks, and numbers using Python syntax and spaCy. 
 
 Please note that for the Google Cloud Vision API (the TextDetector class) you need to set a key in order to process the images. This key is ideally set as an environment variable using for example
-```
+```python
 os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "<path_to_your_service_account_key>.json"
 ```
 where you place the key on your Google Drive if running on colab, or place it in a local folder on your machine.
@@ -27,12 +27,11 @@ For reading in the files, the ammico function `find_files` is used, with optiona
 ## Example usage
 
 The text detection is carried out using the following method call:
-```
+```python
 for key in image_dict.keys():
     image_dict[key] = ammico.TextDetector(
-        image_dict[key],  
+        image_dict[key],
     ).analyse_image()
-
 ```
 
 A detailed description of the output keys and data types is given in the following table.

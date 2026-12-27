@@ -13,21 +13,22 @@ The models are accessed through [OpenRouter](https://openrouter.ai), which provi
 ## Connect to OpenRouter
 
 Create an API key at [openrouter.ai/keys](https://openrouter.ai/keys) and set it as the environment variable `OPENROUTER_API_KEY`. Then point `ammico` to the OpenRouter endpoint:
-```
+```python
 import os
+
 os.environ["AMMICO_API_BASE_URL"] = "https://openrouter.ai/api/v1"
 os.environ["AMMICO_API_KEY"] = os.environ["OPENROUTER_API_KEY"]
 os.environ["AMMICO_PRIVACY_ACK"] = "True"  # acknowledge sending data externally
 ```
 Only the model id changes between the models, for example:
-```
+```python
 model = ammico.InferenceModel(model_id="openai/gpt-4o-mini")
 ```
 
 ## Run and save the results per model
 
 In the notebook, you list the models you want to compare:
-```
+```python
 models = [
     "openai/gpt-4o-mini",
     "google/gemini-2.5-flash",

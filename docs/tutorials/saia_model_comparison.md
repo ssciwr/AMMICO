@@ -13,14 +13,15 @@ The models are accessed through [SAIA](https://docs.hpc.gwdg.de/services/ai-serv
 ## Connect to SAIA
 
 Request an API key on the [KISSKI LLM service page](https://kisski.gwdg.de/en/leistungen/2-02-llm-service) and set it as the environment variable `SAIA_API_KEY`. Then point `ammico` to the SAIA endpoint:
-```
+```python
 import os
+
 os.environ["AMMICO_API_BASE_URL"] = "https://chat-ai.academiccloud.de/v1"
 os.environ["AMMICO_API_KEY"] = os.environ["SAIA_API_KEY"]
 os.environ["AMMICO_PRIVACY_ACK"] = "True"  # acknowledge sending data externally
 ```
 Only the model id changes between the models, for example:
-```
+```python
 model = ammico.InferenceModel(model_id="gemma-4-31b-it")
 ```
 
@@ -31,7 +32,7 @@ The number of requests per API key is limited per minute, hour, day and month (f
 ## Run and save the results per model
 
 In the notebook, you list the models you want to compare:
-```
+```python
 models = [
     "gemma-4-31b-it",
     "qwen3.6-35b-a3b",
