@@ -1,6 +1,6 @@
-# Instructions how to generate and enable a google Cloud Vision API key
+# Instructions how to generate and enable a Google Cloud Vision API key
 
-1. Go to [google-cloud-vision](https://cloud.google.com/vision) and click on "Console". Sign into your google account / create a new google account if prompted. This will bring you to the following page, where you click on "project" in the top of the screen.
+1. Go to [google-cloud-vision](https://cloud.google.com/vision) and click on "Console". Sign into your Google account / create a new Google account if prompted. This will bring you to the following page, where you click on "project" in the top of the screen.
 ![img0](_static/img0.png)
 2. Select "project" from the top left drop-down menu.
 ![img1](_static/img1.png)
@@ -40,5 +40,5 @@
 ![img18](_static/img18.png)
 20. Google Cloud Vision API is now enabled for your key.
 ![img19](_static/img19.png)
-21. Place the JSON key in a selected folder on your computer and reference this key in your Jupyter Notebook / Python console when running ammico. Or, upload it to your google Drive to use it on google Colaboratory.
-22. Make sure that [billing is enabled](https://support.google.com/googleapi/answer/6158867?hl=en) for your google account. You can get the first three month for free; after that, you will be charged if processing more than 1000 images / month (currently $1.50 per 1000 images, see [here](https://cloud.google.com/vision/pricing/)).
+21. Place the JSON key in a selected folder on your computer and reference this key in your Jupyter Notebook / Python console when running ammico. Or, upload it to your Google Drive to use it on Google Colab.
+22. Make sure that [billing is enabled](https://support.google.com/googleapi/answer/6158867?hl=en) for your Google account. You can get the first three months for free; after that, you will be charged if processing more than 1000 images / month (currently $1.50 per 1000 images, see [here](https://cloud.google.com/vision/pricing/)).
