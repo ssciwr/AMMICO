@@ -50,7 +50,7 @@ AMMICO reads in files from a directory. You can iterate through directories in a
 import ammico
 
 # Define your data path
-data_path = "./data-test"
+data_path = "path/to/your/images"  # folder with your image files
 
 # Find files and create the image dictionary
 image_dict = ammico.find_files(
