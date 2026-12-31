@@ -31,6 +31,17 @@ os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "path/to/your/key.json"
 ```
 How to obtain this key is described in [setting up credentials](../set_up_credentials.md). However, you only need this if you plan to extract text from images, not for image summary, VQA or video analysis.
 
+### Privacy Disclosure
+
+The text detector requires you to accept a disclosure statement, since it sends data to the Google Cloud for processing. You will be prompted for this automatically when you invoke the detector, or you may run it separately using
+
+```python
+import ammico
+
+# For TextDetector (uses Google Cloud)
+ammico.privacy_disclosure(accept_privacy="PRIVACY_AMMICO")
+```
+
 ## Step 1: Read Data
 
 AMMICO reads in files from a directory. You can iterate through directories in a recursive manner and filter by extensions. Note that the order of the files may vary on different OS. Reading in these files creates a dictionary `image_dict`, with one entry per image file, containing the file path and filename. This dictionary is the main data structure that ammico operates on and is extended successively with each detector run as explained below.
@@ -107,15 +118,6 @@ summary = image_summary_detector.analyse_images_from_dict(
 )
 ```
 For more information, consult the [demonstration notebook](https://github.com/ssciwr/AMMICO/blob/main/docs/tutorials/ammico_demo_getting_started.ipynb) [![on Google colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ssciwr/ammico/blob/main/docs/tutorials/ammico_demo_getting_started.ipynb) or the more in-depth sections about each analysis tool.
-
-### Privacy Disclosure
-
-The text detector requires you to accept a disclosure statement, since it sends data to the Google Cloud for processing. You will be prompted for this automatically when you invoke the detector, or you may run it separately using
-
-```python
-# For TextDetector (uses Google Cloud)
-ammico.privacy_disclosure(accept_privacy="PRIVACY_AMMICO")
-```
 
 ## Step 4: Export Results
 
